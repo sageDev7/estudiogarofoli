@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudio Jurídico Garofoli · Asesoramiento Legal Profesional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --wine:#5f1115;--cream:#fcf4ee;--white:#ffffff;--gray:#333;--gray-light:#666
+}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background:var(--white);color:var(--gray);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;height:120px;display:flex;align-items:center;justify-content:center;padding:0 4rem;transition:background .3s,box-shadow .3s;background:transparent}
+.navbar.scrolled{background:var(--wine);box-shadow:0 2px 15px rgba(95,17,21,.5)}
+.nav-logo-img{height:84px;width:auto;position:absolute;left:calc(50% - 450px);opacity:0;transition:opacity .3s;margin-right:3rem}
+.navbar.scrolled .nav-logo-img{opacity:1}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--white);text-decoration:none;font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--cream)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;position:absolute;right:2rem}
+.hamburger span{width:24px;height:2px;background:var(--white);transition:.3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-nav{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(95,17,21,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.mobile-nav.open{display:flex;opacity:1;pointer-events:auto}
+.mobile-nav a{color:var(--white);text-decoration:none;font-size:.9rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;transition:color .3s}
+.mobile-nav a:hover{color:var(--cream)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:0 4rem;background:var(--wine);overflow:hidden;text-align:center}
+.hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1600&q=80') center/cover no-repeat;opacity:.25;z-index:0;mix-blend-mode:luminosity}
+.hero::after{content:'';position:absolute;inset:0;background:var(--wine);opacity:.7;z-index:1;mix-blend-mode:multiply}
+.hero-content{position:relative;z-index:10;max-width:900px;margin:0 auto}
+.hero-logo{margin-bottom:2.5rem;margin-top:3rem}
+.hero-logo img{width:220px;height:auto;filter:drop-shadow(0 8px 25px rgba(252,244,238,.3))}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,3.5rem);font-weight:600;color:var(--white);line-height:1.2;margin-bottom:1rem;letter-spacing:.03em}
+.hero-title .cream{color:var(--cream)}
+.hero-subtitle{font-size:clamp(1rem,2vw,1.3rem);font-weight:300;color:rgba(255,255,255,.9);line-height:1.8;max-width:700px;margin:0 auto 3rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.8rem;padding:1.1rem 2.8rem;background:var(--cream);color:var(--wine);text-decoration:none;font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;transition:all .3s;border-radius:0}
+.hero-cta:hover{background:var(--white);transform:translateY(-3px);box-shadow:0 8px 25px rgba(252,244,238,.4)}
+.hero-cta i{font-size:1rem}
+
+/* STATS */
+.stats{background:var(--cream);color:var(--wine);padding:4rem 4rem}
+.stats-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3rem}
+.stat-item{text-align:center}
+.stat-number{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:var(--wine);line-height:1;margin-bottom:.5rem}
+.stat-label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(95,17,21,.7)}
+
+/* SECTION */
+.section{padding:6rem 4rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-label{font-size:.65rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--wine);margin-bottom:.8rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;color:var(--wine);line-height:1.3;letter-spacing:.03em}
+.section-title.white{color:var(--white)}
+.section-title .cream{color:var(--cream)}
+
+/* SERVICIOS */
+.servicios{background:var(--cream);color:var(--wine);position:relative;overflow:hidden}
+.servicios-intro{max-width:800px;margin:0 auto 4rem;text-align:center;font-size:1rem;color:var(--wine);line-height:1.8;font-weight:300}
+.servicios-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;position:relative;z-index:2}
+.servicio-card{background:var(--white);padding:2.5rem 2rem;border:1px solid rgba(95,17,21,.15);transition:all .3s;position:relative;overflow:hidden}
+.servicio-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--wine);transform:scaleX(0);transition:transform .3s}
+.servicio-card:hover::before{transform:scaleX(1)}
+.servicio-card:hover{background:rgba(95,17,21,.03);border-color:var(--wine);transform:translateY(-5px);box-shadow:0 10px 30px rgba(95,17,21,.15)}
+.servicio-icon{width:55px;height:55px;background:var(--wine);color:var(--cream);display:flex;align-items:center;justify-content:center;border-radius:0;font-size:1.4rem;margin-bottom:1.5rem}
+.servicio-card h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--wine);margin-bottom:1rem;letter-spacing:.02em}
+.servicio-card p{font-size:.88rem;color:var(--gray);line-height:1.8;font-weight:300}
+
+/* ESPECIALIDADES */
+.especialidades{background:var(--wine);color:var(--white);position:relative;overflow:hidden}
+.especialidades::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1600&q=80') center/cover no-repeat;opacity:.08;z-index:0;mix-blend-mode:luminosity}
+.especialidades .section-header{position:relative;z-index:2}
+.especialidades-grid{max-width:900px;margin:0 auto;display:grid;gap:2rem;position:relative;z-index:2}
+.especialidad-item{background:rgba(252,244,238,.05);color:var(--white);padding:2rem 2.5rem;display:flex;align-items:flex-start;gap:1.5rem;border-left:4px solid var(--cream)}
+.especialidad-icon{width:50px;height:50px;background:var(--cream);color:var(--wine);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem}
+.especialidad-content h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--cream);margin-bottom:.8rem;letter-spacing:.02em}
+.especialidad-content p{font-size:.9rem;color:rgba(255,255,255,.9);line-height:1.8;font-weight:300}
+
+/* TESTIMONIOS */
+.testimonios{background:var(--cream);position:relative}
+.testimonios-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.testimonio-card{background:var(--wine);color:var(--white);padding:2.5rem 2rem;position:relative;border-left:4px solid var(--cream);transition:all .3s}
+.testimonio-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(95,17,21,.25)}
+.testimonio-quote{font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--cream);line-height:1;margin-bottom:1rem;opacity:.3;font-weight:700}
+.testimonio-text{font-size:.9rem;color:rgba(255,255,255,.9);line-height:1.8;margin-bottom:1.5rem;font-style:italic;font-weight:300}
+.testimonio-author{font-weight:700;color:var(--cream);font-size:.95rem;margin-bottom:.3rem}
+.testimonio-source{font-size:.75rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+
+/* INSTAGRAM */
+.instagram{background:var(--white)}
+.instagram-grid{max-width:1400px;margin:0 auto;display:flex;flex-direction:row;gap:2rem;align-items:flex-start;justify-content:center}
+.instagram-embed-wrap{width:100%;max-width:400px;flex:1}
+
+/* FAQ */
+.faq{background:var(--wine);color:var(--white);position:relative;overflow:hidden}
+.faq::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80') center/cover no-repeat;filter:grayscale(100%);opacity:.05;z-index:0}
+.faq .section-header{position:relative;z-index:2}
+.faq-list{max-width:800px;margin:0 auto;position:relative;z-index:2}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:0}
+.faq-question{width:100%;background:none;border:none;color:var(--white);font-family:'Lato',sans-serif;font-size:.95rem;font-weight:700;text-align:center;padding:1.5rem 0;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:1.5rem;transition:color .3s;letter-spacing:.03em}
+.faq-question:hover{color:var(--cream)}
+.faq-question i{font-size:.7rem;color:var(--cream);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-question i{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:.88rem;line-height:1.8;color:rgba(255,255,255,.85);text-align:center;font-weight:300}
+.faq-item.open .faq-answer{max-height:300px;padding-bottom:1.5rem}
+
+/* CONTACTO */
+.contacto{background:var(--cream)}
+.contacto-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.contacto-info h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--wine);margin-bottom:1rem;letter-spacing:.03em}
+.contacto-info p{font-size:.95rem;color:var(--gray);line-height:1.8;margin-bottom:2rem;font-weight:300}
+.contacto-detail{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.contacto-detail-icon{width:42px;height:42px;background:var(--wine);color:var(--cream);display:flex;align-items:center;justify-content:center;border-radius:0;flex-shrink:0;font-size:.95rem}
+.contacto-detail-text h4{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--wine);margin-bottom:.3rem}
+.contacto-detail-text p{font-size:.88rem;color:var(--gray);font-weight:300}
+.contacto-detail-text a{color:var(--gray);text-decoration:none;transition:color .3s}
+.contacto-detail-text a:hover{color:var(--wine)}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--wine);margin-bottom:.5rem}
+.form-subtitle{font-size:.88rem;color:var(--gray);margin-bottom:2rem;font-weight:300}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.form-group{margin-bottom:1.5rem}
+.form-group label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--wine);margin-bottom:.6rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.9rem 1.2rem;background:var(--white);border:1px solid rgba(95,17,21,.2);color:var(--gray);font-family:'Lato',sans-serif;font-size:.88rem;transition:all .3s;border-radius:0}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--wine);background:rgba(95,17,21,.03)}
+.form-group textarea{min-height:120px;resize:vertical}
+.btn-submit{width:100%;padding:1rem 2rem;background:var(--wine);color:var(--cream);border:none;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;border-radius:0}
+.btn-submit:hover{background:var(--wine);opacity:.9;transform:translateY(-2px);box-shadow:0 5px 15px rgba(95,17,21,.3)}
+
+/* MAPA */
+.mapa{width:100%;height:400px;background:var(--gray)}
+.mapa iframe{width:100%;height:100%;border:none;filter:grayscale(100%)}
+
+/* FOOTER */
+.footer{background:var(--wine);color:var(--white);padding:4rem 4rem 2rem}
+.footer-grid{max-width:1200px;margin:0 auto 3rem;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem}
+.footer-logo{margin-bottom:1.5rem}
+.footer-logo img{width:140px;height:auto}
+.footer-brand p{font-size:.85rem;color:rgba(255,255,255,.8);line-height:1.8;font-weight:300}
+.footer-col h4{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--cream);margin-bottom:1.2rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.8rem}
+.footer-col ul li a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.85rem;transition:color .3s;font-weight:300}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-social{display:flex;gap:1rem;margin-top:1.5rem}
+.footer-social a{width:35px;height:35px;background:var(--cream);color:var(--wine);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.9rem;transition:all .3s;border-radius:0}
+.footer-social a:hover{background:var(--white);transform:translateY(-3px)}
+.footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1)}
+.footer-bottom p{font-size:.75rem;color:rgba(255,255,255,.6);font-weight:300;line-height:1.8}
+
+/* WHATSAPP BUTTON */
+.whatsapp-btn{position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#25d366;color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;text-decoration:none;box-shadow:0 4px 15px rgba(37,211,102,.4);transition:all .3s;z-index:1000}
+.whatsapp-btn:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(37,211,102,.6)}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+  .navbar{padding:0 2rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:0 2rem;text-align:center}
+  .section{padding:4rem 2rem;text-align:center}
+  .stats{text-align:center}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .servicios{text-align:center}
+  .servicios-grid{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .servicio-card{text-align:center}
+  .servicio-icon{margin-left:auto;margin-right:auto}
+  .especialidad-item{flex-direction:column;align-items:center;text-align:center}
+  .especialidad-icon{margin-bottom:1rem}
+  .testimonios-grid{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .instagram-grid{flex-wrap:wrap;justify-content:center}
+  .instagram-embed-wrap{max-width:350px}
+  .contacto-grid{grid-template-columns:1fr;text-align:center}
+  .contacto-detail{flex-direction:column;align-items:center;text-align:center}
+  .contacto-detail-text{text-align:center}
+  .footer{padding:3rem 2rem 2rem;text-align:center}
+  .footer-grid{grid-template-columns:1fr;gap:2.5rem}
+  .footer-brand{text-align:center}
+  .footer-logo{margin-left:auto;margin-right:auto}
+  .footer-col{text-align:center}
+  .footer-col ul{text-align:center}
+  .footer-social{justify-content:center}
+}
+
+@media(max-width:600px){
+  *{text-align:center}
+  .navbar{height:96px;padding:0 1.5rem;justify-content:center}
+  .nav-logo-img{position:static;left:auto;height:78px;margin:0 auto;opacity:0}
+  .navbar.scrolled .nav-logo-img{position:static;left:auto;opacity:1}
+  .hamburger{right:1.5rem}
+  .hero{padding:0 1.5rem;text-align:center}
+  .hero-logo{text-align:center}
+  .hero-logo img{width:180px;margin:0 auto}
+  .hero-content{text-align:center}
+  .hero-title{text-align:center}
+  .hero-subtitle{text-align:center;margin-left:auto;margin-right:auto}
+  .hero-cta{margin:0 auto}
+  .section{padding:3rem 1.5rem;text-align:center}
+  .section-header{text-align:center}
+  .section-title{text-align:center}
+  .section-label{text-align:center}
+  .stats{padding:3rem 1.5rem;text-align:center}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .stat-item{text-align:center}
+  .servicios{text-align:center}
+  .servicios-intro{text-align:center}
+  .servicios-grid{grid-template-columns:1fr;gap:1.5rem}
+  .servicio-card{text-align:center}
+  .servicio-icon{margin:0 auto 1.5rem}
+  .especialidades{text-align:center}
+  .especialidades-grid{text-align:center}
+  .especialidad-item{flex-direction:column;align-items:center;text-align:center}
+  .especialidad-content{text-align:center}
+  .testimonios{text-align:center}
+  .testimonios-grid{grid-template-columns:1fr;gap:1.5rem}
+  .testimonio-card{text-align:center;padding:2rem 1.5rem}
+  .testimonio-quote{font-size:3rem}
+  .instagram{text-align:center}
+  .instagram-grid{flex-direction:column;align-items:center;gap:1.5rem}
+  .instagram-embed-wrap{max-width:100%}
+  .faq{text-align:center}
+  .faq-question{font-size:.85rem;padding:1.2rem 0;flex-direction:column;gap:.8rem;text-align:center}
+  .faq-answer{text-align:center}
+  .contacto{text-align:center}
+  .contacto-grid{gap:2.5rem;text-align:center}
+  .contacto-info{text-align:center}
+  .contacto-info h3{text-align:center}
+  .contacto-info p{text-align:center}
+  .contacto-detail{flex-direction:column;align-items:center;text-align:center}
+  .contacto-detail-text{text-align:center}
+  .contacto-form{text-align:center}
+  .form-title{text-align:center}
+  .form-subtitle{text-align:center}
+  .form-row{grid-template-columns:1fr}
+  .form-group{text-align:center}
+  .form-group label{text-align:center;display:block}
+  .form-group input,.form-group select,.form-group textarea{text-align:center}
+  .form-group input::placeholder,.form-group textarea::placeholder{text-align:center}
+  .footer{padding:2.5rem 1.5rem 1.5rem;text-align:center}
+  .footer-grid{text-align:center}
+  .footer-brand{text-align:center}
+  .footer-brand p{text-align:center}
+  .footer-logo{text-align:center;margin:0 auto}
+  .footer-col{text-align:center}
+  .footer-col h4{text-align:center}
+  .footer-col ul{text-align:center;list-style:none}
+  .footer-col ul li{text-align:center}
+  .footer-social{justify-content:center}
+  .footer-bottom{text-align:center}
+  .footer-bottom p{text-align:center}
+  .whatsapp-btn{width:50px;height:50px;font-size:1.5rem;bottom:20px;right:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <img src="./logo.png" alt="Estudio Jurídico Garofoli" class="nav-logo-img">
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#instagram">Instagram</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#servicios">Servicios</a>
+  <a href="#especialidades">Especialidades</a>
+  <a href="#testimonios">Testimonios</a>
+  <a href="#instagram">Instagram</a>
+  <a href="#contacto">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-logo">
+      <img src="./logo.png" alt="Estudio Jurídico Garofoli">
+    </div>
+    <h1 class="hero-title">Asesoramiento Jurídico <span class="cream">Profesional</span></h1>
+    <p class="hero-subtitle">Brindamos asesoramiento legal, acompañando a nuestros clientes en la prevención y resolución de conflictos, con un enfoque profesional y personalizado.</p>
+    <a href="https://wa.me/5491154148520" target="_blank" class="hero-cta">
+      <i class="fab fa-whatsapp"></i>
+      Consulta Gratuita
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">15+</div>
+      <div class="stat-label">Años de Experiencia</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">Casos Resueltos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">95%</div>
+      <div class="stat-label">Éxito en Reclamos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">Asesoramiento</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section servicios" id="servicios">
+  <div class="section-header">
+    <div class="section-label">Nuestros Servicios</div>
+    <h2 class="section-title">Áreas de Práctica</h2>
+  </div>
+  <p class="servicios-intro">Ofrecemos un servicio integral en diversas áreas del derecho, con un equipo comprometido en la defensa de tus derechos.</p>
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-briefcase"></i></div>
+      <h3>Derecho Laboral</h3>
+      <p>Despidos, diferencias salariales, accidentes de trabajo y enfermedades profesionales. Defendemos tus derechos laborales.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-car-crash"></i></div>
+      <h3>Accidentes de Tránsito</h3>
+      <p>Reclamos por lesiones y daños materiales. Gestionamos tu indemnización de manera efectiva.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-file-contract"></i></div>
+      <h3>Derecho Contractual</h3>
+      <p>Redacción, revisión y resolución de conflictos contractuales. Protegemos tus intereses comerciales.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-futbol"></i></div>
+      <h3>Derecho Deportivo</h3>
+      <p>Asesoramiento integral para deportistas, clubes y organizaciones. Contratos, transferencias y representación.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-users"></i></div>
+      <h3>Abonos Jurídicos</h3>
+      <p>Asesoramiento legal continuo para empresas y particulares. Consultas ilimitadas y respaldo permanente.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon"><i class="fas fa-balance-scale"></i></div>
+      <h3>Sucesiones</h3>
+      <p>Trámites sucesorios y planificación patrimonial. Acompañamiento en momentos difíciles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section class="section especialidades" id="especialidades">
+  <div class="section-header">
+    <div class="section-label" style="color:var(--cream)">Especialidades</div>
+    <h2 class="section-title white">Nuestra <span class="cream">Expertise</span></h2>
+  </div>
+  <div class="especialidades-grid">
+    <div class="especialidad-item">
+      <div class="especialidad-icon"><i class="fas fa-hard-hat"></i></div>
+      <div class="especialidad-content">
+        <h3>Reclamos ante ART</h3>
+        <p>Gestionamos reclamos por accidentes laborales y enfermedades profesionales. Procedimiento administrativo, comisiones médicas y etapa judicial. Maximizamos tu indemnización.</p>
+      </div>
+    </div>
+    <div class="especialidad-item">
+      <div class="especialidad-icon"><i class="fas fa-medal"></i></div>
+      <div class="especialidad-content">
+        <h3>Derecho Deportivo</h3>
+        <p>Representación de deportistas profesionales y amateurs. Contratos deportivos, transferencias, cláusulas, patrocinios y resolución de conflictos con clubes.</p>
+      </div>
+    </div>
+    <div class="especialidad-item">
+      <div class="especialidad-icon"><i class="fas fa-handshake"></i></div>
+      <div class="especialidad-content">
+        <h3>Asesoramiento Continuo</h3>
+        <p>Sistema de abonos mensuales para empresas y particulares. Consultas ilimitadas, seguimiento de casos y respaldo legal permanente para prevenir conflictos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section testimonios" id="testimonios">
+  <div class="section-header">
+    <div class="section-label">Casos Exitosos</div>
+    <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+  </div>
+  <div class="testimonios-grid">
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Buenas tardes! Sí, la guía me resultó muy útil para entender el proceso del reclamo, muy completa. Muchas gracias!!</p>
+      <div class="testimonio-author">Cliente Satisfecho</div>
+      <div class="testimonio-source">Guías Prácticas</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Excelente ebook!! Mi novio me lo imprimió y es médico laboral y me dijo que estaba muy bueno. La verdad impecable. Muchísimas gracias</p>
+      <div class="testimonio-author">Profesional Médico</div>
+      <div class="testimonio-source">Material Educativo</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Buen día. Siii muy útil. Gracias!!</p>
+      <div class="testimonio-author">Usuario Satisfecho</div>
+      <div class="testimonio-source">Consulta Legal</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Buenas tardes si de mucha utilidad los modelos y muy practico y claro</p>
+      <div class="testimonio-author">Cliente del Estudio</div>
+      <div class="testimonio-source">Documentación Legal</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Buen día perdón la demora estaba leyendo la guía ! Excelente material, súper práctico y didáctico que era lo que estaba buscando</p>
+      <div class="testimonio-author">Estudiante de Derecho</div>
+      <div class="testimonio-source">Guía Práctica</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="testimonio-quote">"</div>
+      <p class="testimonio-text">Yo lo había visto rápido y también me di cuenta que estaba súper completa. Ahora a leerlo en detalle. Quedo atenta al próximo. Saludos.</p>
+      <div class="testimonio-author">Profesional Legal</div>
+      <div class="testimonio-source">Material de Consulta</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="section instagram" id="instagram">
+  <div class="section-header">
+    <div class="section-label">Seguinos</div>
+    <h2 class="section-title">En Instagram</h2>
+  </div>
+  <div class="instagram-grid">
+    <div class="instagram-embed-wrap">
+      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DTgZaknEdHM/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DTgZaknEdHM/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver esta publicación en Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/DTgZaknEdHM/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Una publicación compartida por Estudio Jurídico Dr. Garofoli (@estudiojuridicogarofoli)</a></p></div></blockquote>
+    </div>
+    <div class="instagram-embed-wrap">
+      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DTlyCquESDq/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DTlyCquESDq/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver esta publicación en Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/DTlyCquESDq/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Una publicación compartida por Estudio Jurídico Dr. Garofoli (@estudiojuridicogarofoli)</a></p></div></blockquote>
+    </div>
+    <div class="instagram-embed-wrap">
+      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DT-kGduEUNh/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/DT-kGduEUNh/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver esta publicación en Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/DT-kGduEUNh/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Una publicación compartida por Estudio Jurídico Dr. Garofoli (@estudiojuridicogarofoli)</a></p></div></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="section-header">
+    <div class="section-label" style="color:var(--cream)">Preguntas Frecuentes</div>
+    <h2 class="section-title white">Dudas <span class="cream">Comunes</span></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Cuánto tiempo tengo para reclamar? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Los plazos varían según el tipo de reclamo. En derecho laboral generalmente tenés 2 años desde el despido. En accidentes de tránsito, el plazo puede extenderse hasta 3 años. Es fundamental actuar rápido para no perder tus derechos.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Cobro algo si no gano el caso? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">No. Trabajamos con pacto de honorarios, lo que significa que solo cobramos si ganamos tu caso. Nuestros honorarios se calculan sobre lo obtenido, sin costos iniciales para vos.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Qué documentación necesito para iniciar un reclamo laboral? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Necesitás recibos de sueldo, telegrama de despido, constancia de servicios, contrato de trabajo si lo tenés, y cualquier otro documento que pruebe la relación laboral. Nosotros te guiamos en todo el proceso.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿La ART siempre paga lo justo? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">No. La ART debe brindarte atención médica integral y si te quedaron secuelas, tiene la obligación de indemnizarte. No firmes nada sin asesorarte. Un reclamo a tiempo hace la diferencia.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Cómo los contacto? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Podés contactarnos por WhatsApp, Instagram o completando el formulario de contacto. Estamos para ayudarte y resolver tus dudas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section contacto" id="contacto">
+  <div class="section-header">
+    <div class="section-label">Contacto</div>
+    <h2 class="section-title">Consultanos sin cargo</h2>
+  </div>
+  <div class="contacto-grid">
+    <div class="contacto-info">
+      <h3>Defendé tus derechos</h3>
+      <p>¿Necesitás asesoramiento jurídico? Estamos para servirte y brindarte soluciones eficientes. Contactanos por WhatsApp o completá el formulario.</p>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="contacto-detail-text"><h4>WhatsApp</h4><p><a href="https://wa.me/5491154148520" target="_blank">+54 (11) 5414-8520</a></p></div>
+      </div>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contacto-detail-text"><h4>Email</h4><p><a href="mailto:estudiojuridico@garofoli.com.ar">estudiojuridico@garofoli.com.ar</a></p></div>
+      </div>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fab fa-instagram"></i></div>
+        <div class="contacto-detail-text"><h4>Instagram</h4><p><a href="https://www.instagram.com/estudiojuridicogarofoli" target="_blank">@estudiojuridicogarofoli</a></p></div>
+      </div>
+    </div>
+    <div class="contacto-form">
+      <h3 class="form-title">Enviá tu consulta</h3>
+      <p class="form-subtitle">Completá el formulario y nos pondremos en contacto</p>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+        <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="+54 ..."></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      </div>
+      <div class="form-group">
+        <label>Área de consulta</label>
+        <select>
+          <option value="" disabled selected>Seleccioná un área</option>
+          <option>Derecho Laboral</option>
+          <option>Accidentes de Tránsito</option>
+          <option>Derecho Contractual</option>
+          <option>Derecho Deportivo</option>
+          <option>Abonos Jurídicos</option>
+          <option>Sucesiones</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Mensaje</label><textarea placeholder="Contanos sobre tu consulta..."></textarea></div>
+      <button class="btn-submit">Enviar Consulta</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="mapa">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52563.00775730682!2d-58.43768!3d-34.60372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcca3b4ef90cbd%3A0xa0b3812e88e88e23!2sBuenos%20Aires%2C%20CABA!5e0!3m2!1ses!2sar!4v1735000000000!5m2!1ses!2sar" allowfullscreen="" loading="lazy"></iframe>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="./logo.png" alt="Estudio Jurídico Garofoli"></div>
+      <p>Estudio Jurídico especializado en Derecho Laboral, Accidentes y Derecho Deportivo. Defendemos tus derechos con profesionalismo y compromiso.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Secciones</h4>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/5491154148520" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:estudiojuridico@garofoli.com.ar">Email</a></li>
+        <li><a href="https://www.instagram.com/estudiojuridicogarofoli" target="_blank">Instagram</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/estudiojuridicogarofoli" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5491154148520" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Estudio Jurídico Garofoli · Asesoramiento Legal<br>Desarrollado por <a href="https://instagram.com/sageedev" target="_blank" style="color:var(--cream)">@sageedev</a></p>
+  </div>
+</footer>
+
+<a href="https://wa.me/5491154148520" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+<script>
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>50)});
+const hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');mobileNav.classList.toggle('open')});
+function closeMobileNav(){hamburger.classList.remove('active');mobileNav.classList.remove('open')}
+document.querySelectorAll('.mobile-nav a').forEach(link=>{link.addEventListener('click',closeMobileNav)});
+function toggleFaq(btn){const item=btn.closest('.faq-item');const wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open')}
+</script>
+</body>
+</html>
